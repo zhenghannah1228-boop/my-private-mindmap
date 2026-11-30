@@ -55,6 +55,18 @@ export const BUILTIN_WRONG_QUESTIONS: WrongQuestion[] = [
       '段落大意题考的是同义概括,不是关键词匹配。字面出现相同单词的选项往往是干扰项,真正命中的选项通常会把段落意思换一种说法概括出来。读完段落先自己用一句话总结大意,再去选项里找意思最接近的,而不是回头去原文「找词」。',
   },
   {
+    id: 'read-summary-wordlimit',
+    skill: 'reading',
+    qtype: '摘要填空(原文摘词)',
+    source: '示例',
+    stem: '摘要填空题干要求 "Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the passage for each answer"。原文提到 "The bridge was completed in 1932 after nearly six years of continuous construction work." 空格句:"The project took almost ___ years to finish."',
+    yourAnswer: 'nearly six years',
+    correctAnswer: 'six',
+    tags: ['skim'],
+    analysis:
+      '摘要填空最容易栽在字数限制上:题干写的是 NO MORE THAN TWO WORDS AND/OR A NUMBER,填 "nearly six years" 用了三个词,哪怕词义完全对也直接判错。空格前面已经给出 "took almost ___ years",almost/nearly 这类修饰词原句里已经有了,不需要重复抄进空格,只填缺的那个核心信息(这里就是数字 six)。做这类题前一定要先把字数要求划出来,填完数一遍词数再誊到答题卡。',
+  },
+  {
     id: 'read-summary-wordbank',
     skill: 'reading',
     qtype: '摘要填空(选词库)',
