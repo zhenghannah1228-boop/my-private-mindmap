@@ -55,6 +55,18 @@ export const BUILTIN_WRONG_QUESTIONS: WrongQuestion[] = [
       '段落大意题考的是同义概括,不是关键词匹配。字面出现相同单词的选项往往是干扰项,真正命中的选项通常会把段落意思换一种说法概括出来。读完段落先自己用一句话总结大意,再去选项里找意思最接近的,而不是回头去原文「找词」。',
   },
   {
+    id: 'read-summary-wordbank',
+    skill: 'reading',
+    qtype: '摘要填空(选词库)',
+    source: '示例',
+    stem: '摘要填空给了一个固定词库(如 A. habitual response  B. fixed action pattern  C. environmental trigger  D. voluntary behaviour),空格句:"Researchers now believe this behaviour occurs as a ___ rather than being triggered by an external stimulus."',
+    yourAnswer: 'A. habitual response',
+    correctAnswer: 'B. fixed action pattern',
+    tags: ['paraphrase', 'distractor'],
+    analysis:
+      '"habitual response"和"fixed action pattern"字面都像「习惯性反应」,容易二选一选错,但原文强调的是一种不受外部刺激触发、自动完成的固定行为模式(fixed action pattern 是生物学术语),而不是后天养成的习惯(habitual 暗示练出来的习惯)。词库型摘要填空最容易在两个意思相近的选项间混淆,拿不准时要回原文找有没有术语级别的精确对应,而不是凭感觉选个"差不多"的词;每个选项通常只能用一次,选完也要留意别和前面的空格冲突。',
+  },
+  {
     id: 'write-task1-repeat-word',
     skill: 'writing',
     qtype: 'Task 1 图表描述',

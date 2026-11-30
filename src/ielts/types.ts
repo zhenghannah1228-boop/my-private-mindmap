@@ -27,6 +27,7 @@ export const QTYPES_BY_SKILL: Record<IeltsSkill, string[]> = {
     '选择题',
     '配对信息',
     '摘要填空',
+    '摘要填空(选词库)',
     '表格/流程图填空',
     '简答题',
   ],
