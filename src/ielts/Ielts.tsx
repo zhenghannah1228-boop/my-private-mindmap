@@ -14,9 +14,11 @@ import {
   type WrongQuestion,
 } from './types';
 import { useIeltsStore } from './useIeltsStore';
+import { Sentences } from './Sentences';
 import { getImage } from '../core/imagedb';
 import { BoxDoodle, Sparkle, Squiggle } from '../ui/doodles';
 import { IconClip } from '../ui/icons';
+import { Paragraphs } from '../ui/Paragraphs';
 
 /** 原题配图:贴一张截图(可 Ctrl/⌘+V 粘贴,也可点按钮上传),没有就不显示画框 */
 function QuestionFigure({ questionId }: { questionId: string }) {
@@ -181,22 +183,6 @@ function Quiz() {
         揭晓解析
       </button>
     </div>
-  );
-}
-
-/** 把一段纯文本按换行拆成段落,长解析按步骤分段显示,不堆成一整块 */
-function Paragraphs({ text }: { text: string }) {
-  const paras = text
-    .split(/\n+/)
-    .map((p) => p.trim())
-    .filter(Boolean);
-  if (paras.length <= 1) return <>{text}</>;
-  return (
-    <>
-      {paras.map((p, i) => (
-        <p key={i}>{p}</p>
-      ))}
-    </>
   );
 }
 
@@ -518,7 +504,7 @@ function QtypeList() {
   );
 }
 
-export function Ielts() {
+function WrongQuestions() {
   const items = useIeltsStore((s) => s.items);
   const activeSkill = useIeltsStore((s) => s.activeSkill);
   const onlyUnmastered = useIeltsStore((s) => s.onlyUnmastered);
@@ -548,9 +534,9 @@ export function Ielts() {
   const countOf = (sk: IeltsSkill) => items.filter((j) => j.skill === sk).length;
 
   return (
-    <div id="ielts">
+    <>
       <div id="side">
-        <div className="sh">雅思错题集</div>
+        <div className="sh">错题</div>
         <div id="nav">
           <div className={'navitem' + (activeSkill === null ? ' on' : '')} onClick={() => setSkill(null)}>
             <span className="nm">全部</span>
@@ -636,6 +622,23 @@ export function Ielts() {
           <Chooser />
         )}
       </div>
+    </>
+  );
+}
+
+export function Ielts() {
+  const [section, setSection] = useState<'wrong' | 'sentence'>('wrong');
+  return (
+    <div id="ielts">
+      <div className="ielts-tabbar">
+        <button className={section === 'wrong' ? 'on' : ''} onClick={() => setSection('wrong')}>
+          错题
+        </button>
+        <button className={section === 'sentence' ? 'on' : ''} onClick={() => setSection('sentence')}>
+          长难句
+        </button>
+      </div>
+      <div className="ielts-body">{section === 'wrong' ? <WrongQuestions /> : <Sentences />}</div>
     </div>
   );
 }
