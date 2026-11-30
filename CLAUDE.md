@@ -47,8 +47,31 @@
 
 ## 雅思错题集速览(与笑点解析同源的「解析类」玩法)
 
+- `src/ielts/Ielts.tsx` 是整个雅思板块的入口,顶部一排小标签切「错题」/「长难句」
+  两个子板块,各自独立的状态和 localStorage,互不干扰。
+
+### 错题子板块
+
 - 按听力/阅读/写作/口语收集错题:原题 → 揭晓正确答案 → 猜错因/知识点 → 对照解析
+- 首页按技能分装进四个手绘箱子(`BoxDoodle`,见 `src/ui/doodles.tsx`),箱子里是
+  题型合集卡片(同题型的新题自动并入,不在首页另开方块),点进合集才是具体题目列表
 - 数据模型 / 采集指令:`src/ielts/types.ts`;内置错题示例:`src/ielts/builtin.ts`
-- 状态:`src/ielts/useIeltsStore.ts`(内置 + 导入错题、按技能筛选、已掌握标记)
-- 界面:`src/ielts/Ielts.tsx`;复用笑点解析的选单/推理/结局样式(`.mc-/.mq-/.mr-`)
-- 导入错题和「已掌握」标记都存 localStorage
+- 状态:`src/ielts/useIeltsStore.ts`(内置 + 导入错题、按技能筛选、已掌握标记、
+  手动新建/编辑、原题截图粘贴、`mergeItems` 让编辑内置题的本地覆盖也能生效)
+- 界面:`WrongQuestions`(定义在 `Ielts.tsx` 内);复用笑点解析的选单/推理/结局
+  样式(`.mc-/.mq-/.mr-`)
+
+### 长难句子板块(没有「猜错因」这层,直接对答案)
+
+- 收集阅读/听力里的长难句:原句(自己先试着切主干)→ 揭晓句子主干 + 结构拆解 +
+  难词 + 参考翻译
+- 首页按阅读/听力分装进两个箱子,箱子里直接是句子卡片(长难句不需要题型合集这层)
+- 数据模型 / 采集指令:`src/ielts/sentenceTypes.ts`;内置示例:
+  `src/ielts/sentenceBuiltin.ts`(自拟句子,不摘抄真实试题原文)
+- 状态:`src/ielts/useSentenceStore.ts`;界面:`src/ielts/Sentences.tsx`
+
+### 共用
+
+- 长解析/长结构拆解按换行自动分段,见 `src/ui/Paragraphs.tsx`(`white-space: pre-wrap`
+  + 按行拆 `<p>`),避免长文字堆成一整块
+- 导入内容和「已掌握」标记都存 localStorage

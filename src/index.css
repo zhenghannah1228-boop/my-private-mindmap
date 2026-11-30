@@ -2574,9 +2574,37 @@ svg#edges {
 /* ── 雅思错题集(复用笑点解析的 .mc-/.mq-/.mr-/.joke-card 样式) ── */
 #ielts {
   display: flex;
+  flex-direction: column;
   height: 100%;
 }
-#ielts #side {
+.ielts-tabbar {
+  flex-shrink: 0;
+  display: flex;
+  gap: 4px;
+  padding: 10px 14px;
+  border-bottom: 1.5px solid #1c1b19;
+  background: #fff;
+}
+.ielts-tabbar button {
+  border: 1.3px solid #1c1b19;
+  background: #fff;
+  color: #1c1b19;
+  border-radius: 20px;
+  padding: 5px 16px;
+  font-size: 13px;
+  font-family: var(--font-hand), sans-serif;
+  cursor: pointer;
+}
+.ielts-tabbar button.on {
+  background: #1c1b19;
+  color: #fff;
+}
+.ielts-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+.ielts-body #side {
   width: 220px;
 }
 #ielts-foot {
@@ -2683,7 +2711,7 @@ svg#edges {
 }
 
 @media (max-width: 640px) {
-  #ielts #side {
+  .ielts-body #side {
     width: 150px;
   }
   #ielts-main {
